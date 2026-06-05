@@ -18,15 +18,15 @@ class ModVTNivoSliderHelper
 	function __construct(&$params)
 	{
 		// Valid the Dimension of Slideshow
-		$param	= trim( $params->get('slide_width') );
+		$param	= trim( (string)$params->get('slide_width') );
 		$param	= self::validDimension($param, 'auto');
 		$params->set('slide_width', $param);
 		
-		$param	= trim( $params->get('slide_height') );
+		$param	= trim( (string)$params->get('slide_height') );
 		$param	= self::validDimension($param, 'auto');
 		$params->set('slide_height', $param);
 		
-		$param	= trim( $params->get('slide_bdwidth') );
+		$param	= trim( (string)$params->get('slide_bdwidth') );
 		$param	= self::validDimension($param, '');
 		$params->set('slide_bdwidth', $param);
 		
@@ -44,11 +44,11 @@ class ModVTNivoSliderHelper
 		$params->set('boxRows', $param);
 		
 		// Valid the Dimension of Slideshow Caption
-		$param	= trim( $params->get('captionWidth') );
+		$param	= trim( (string)$params->get('captionWidth') );
 		$param	= self::validDimension($param, 'auto');
 		$params->set('captionWidth', $param);
 		
-		$param	= trim( $params->get('captionHeight') );
+		$param	= trim( (string)$params->get('captionHeight') );
 		$param	= self::validDimension($param, 'auto');
 		$params->set('captionHeight', $param);
 		
@@ -170,10 +170,10 @@ class ModVTNivoSliderHelper
 			
 			// Get the title, description and link of every image
 			$title	= self::getParam($titles, $i, $separator);
-			$title	= trim($title);
+			$title	= trim((string)$title);
 			
 			$desc	= self::getParam($descs, $i, $separator);
-			$desc	= trim($desc);
+			$desc	= trim((string)$desc);
 			
 			$link	= self::getParam($links, $i, $separator);
 			$link	= trim((string)$link);
@@ -301,7 +301,7 @@ class ModVTNivoSliderHelper
 		// Get Paths from directory
 		if (empty($param))
 		{
-			$param	= trim($params->get('item_dir'));
+			$param	= trim((string)$params->get('item_dir'));
 			if(!$param) return null;
 			
 			$param	= Path::clean( JPATH_BASE . "/$param" );
@@ -333,7 +333,7 @@ class ModVTNivoSliderHelper
 	 */
 	public static function validPath($path)
 	{
-		$path = trim($path);
+		$path = trim((string)$path);
 		
 		// Check the file type is image or not
 		if( !preg_match( '/[^\s]+(\.(?i)(jpg|png|gif|bmp))$/', $path) ) return '';
